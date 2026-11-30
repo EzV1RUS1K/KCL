@@ -316,7 +316,7 @@
         p.avatar ? h('img', { src: p.avatar, alt: '', loading: 'lazy' }) : h('span', { class: 'ini' }, (p.name || '?').slice(0, 2).toUpperCase()),
         `${['🥇', '🥈', '🥉'][i] || `#${i + 1}`} ${p.name} · ${fmt(p.flakes)} ❄️`))) : null);
     const main = document.querySelector('main');
-    if (main && page !== 'event') main.prepend(h('div', { class: 'wrap' }, reveal(box)));
+    // the plaque is no longer shown on Leaderboard / Clans (the Winter Event page has everything)
   }
 
   /* ---------- winter event page ---------- */
