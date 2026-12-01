@@ -76,6 +76,7 @@
 .item .price { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
   background: var(--yellow); border: 3px solid var(--ink); font-family: var(--display); font-size: 20px; }
 .item .sold { font-size: 13px; font-weight: 900; color: var(--muted); letter-spacing: .04em; }
+.item .sold.limited { color: #E8473C; }
 .item.top { background: linear-gradient(160deg, #FFF7D6 0%, #FFFFFF 60%); }
 .feed { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
 .feed .fr { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-top: 2px solid var(--ink); font-weight: 800; }

@@ -387,7 +387,9 @@
       h('span', { class: 'ico', 'aria-hidden': 'true' }, it.emoji),
       h('span', { class: 'iname' }, it.name),
       h('span', { class: 'price' }, `${fmt(it.price)} ❄️`),
-      h('span', { class: 'sold' }, it.sold ? `BOUGHT ${fmt(it.sold)}×` : 'NOBODY HAS IT YET')))));
+      h('span', { class: `sold${it.limit ? ' limited' : ''}` }, it.limit
+        ? (it.sold >= it.limit ? 'SOLD OUT' : `ONLY ${fmt(it.limit - it.sold)}/${fmt(it.limit)} LEFT`)
+        : (it.sold ? `BOUGHT ${fmt(it.sold)}×` : 'NOBODY HAS IT YET'))))));
     if (!shop.length) $('#shop').append(h('div', { class: 'notice' }, 'The shop opens when the event starts.'));
     // recent purchases (Roblox names only)
     const names = Object.fromEntries(shop.map((i) => [i.key, i]));
