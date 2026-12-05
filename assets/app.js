@@ -270,7 +270,9 @@
           h('span', { style: 'font-size:13px;color:#33404D' }, `#${c.place} · score ${fmt(c.score)}`))),
       h('div', { class: 'boxes' },
         ...[['MEMBERS', c.members], ['ROSTER', `${c.roster}/10`], ['AVG ELO', fmt(c.avg)], ['WARS', `${c.w}–${c.l}`]].map(([k, v]) =>
-          h('div', { class: 'box' }, h('div', { class: 'k' }, k), h('div', { class: 'num' }, v))))))));
+          h('div', { class: 'box' }, h('div', { class: 'k' }, k), h('div', { class: 'num' }, v)))),
+      /^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/.test(c.link || '')
+        ? h('a', { class: 'clan-link', href: c.link, target: '_blank', rel: 'noopener' }, '🔗 Join clan server') : ''))));
   }
 
   /* ---------- winter event (1 Dec – 31 Jan): snow + banner, switched on by data.event ---------- */

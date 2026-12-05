@@ -218,3 +218,9 @@ main { display: flex; flex-direction: column; gap: 40px; padding-bottom: 72px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .rv { opacity: 1 !important; transform: none !important; }
 }
+
+/* clan server link (set by clan owners with /clan link) */
+.clan-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+  background: #5865F2; color: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-weight: 900; font-size: 14px;
+  text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.clan-link:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
