@@ -224,3 +224,11 @@ main { display: flex; flex-direction: column; gap: 40px; padding-bottom: 72px; }
   background: #5865F2; color: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-weight: 900; font-size: 14px;
   text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
 .clan-link:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+
+/* ---------- brand gradient: yellow -> pink -> blue, black outline kept ---------- */
+:root { --brand: linear-gradient(100deg, #FFC906 0%, #FFC906 18%, #FF4FA3 55%, #4F7BFF 100%); }
+.pop { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+  filter: drop-shadow(.035em 0 0 var(--ink)) drop-shadow(-.035em 0 0 var(--ink)) drop-shadow(0 .035em 0 var(--ink))
+          drop-shadow(0 -.035em 0 var(--ink)) drop-shadow(.06em .07em 0 var(--ink)); }
+.h1 .ltr { background: inherit; -webkit-background-clip: text; background-clip: text; }
+.tag { background: var(--brand); color: #fff; text-shadow: 0 1px 0 rgba(11, 11, 11, .45); }

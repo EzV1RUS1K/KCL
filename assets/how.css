@@ -1,0 +1,27 @@
+/* KCL — How to Play page */
+.steps { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.step { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 20px; background: var(--foam-2, #E8FCFA);
+  border: 3px solid var(--ink); }
+.step .n { width: 44px; height: 44px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--ink); display: flex; align-items: center;
+  justify-content: center; font-family: var(--display); font-size: 22px; box-shadow: 3px 3px 0 var(--ink); }
+.step b { font-size: 18px; }
+.step span { font-weight: 700; font-size: 15px; color: #33404D; }
+
+.ranks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 16px; }
+.rank { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 12px; border-radius: 22px; background: var(--white);
+  border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); text-align: center; }
+.rank img { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 3px 0 rgba(11, 11, 11, .25)); }
+.rank .rn { font-family: var(--display); font-size: 22px; letter-spacing: .03em; }
+.rank .re { padding: 4px 12px; border-radius: 999px; background: var(--rc); color: #fff; border: 2px solid var(--ink); font-weight: 900; font-size: 14px; }
+.rank .start { font-size: 12px; font-weight: 900; color: var(--deep); letter-spacing: .06em; }
+
+.big { font-family: var(--display); font-size: 40px; line-height: 1; }
+.mini.hl { background: var(--yellow); }
+.mini p { margin: 0; font-weight: 700; font-size: 15px; color: #33404D; }
+.mini.hl p { color: var(--ink); }
+
+.rules { margin: 14px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 700; }
+.rules li::marker { color: var(--deep); }
+
+/* the lifted card must sit above the water band */
+.card.lift { position: relative; z-index: 1; }

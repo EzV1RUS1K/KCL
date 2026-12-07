@@ -151,7 +151,7 @@
 
   /* header + footer */
   function chrome(data) {
-    const links = [['leaderboard', 'Leaderboard', 'index.html'], ['clans', 'Clans', 'clans.html']];
+    const links = [['leaderboard', 'Leaderboard', 'index.html'], ['clans', 'Clans', 'clans.html'], ['how', 'How to Play', 'how.html']];
     if (data && data.event) links.push(['event', '❄️ Winter Event', 'event.html']);
     const invite = data && data.invite;
     $('#site-header').append(h('div', { class: 'wrap site-header' },
@@ -273,6 +273,49 @@
           h('div', { class: 'box' }, h('div', { class: 'k' }, k), h('div', { class: 'num' }, v)))),
       /^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/.test(c.link || '')
         ? h('a', { class: 'clan-link', href: c.link, target: '_blank', rel: 'noopener' }, '🔗 Join clan server') : ''))));
+  }
+
+  /* ---------- how to play ---------- */
+  function howPage(data) {
+    const G = Object.assign({ start: 200, ready: 5, eq: 15, up: 19, down: 11, loss: 70, streak: 3, streak_max: 12,
+      newbie: 10, diff: 200, chal_daily: 5, chal_min: 5, pair: 2, warn: 3, dodge: 10 }, data.guide || {});
+    const ranks = Object.entries(data.ranks || {}).sort((a, b) => b[1] - a[1]);
+    const colors = { WRAITH: '#E8473C', SHADE: '#7B5CD6', PHANTOM: '#4FA3FF', STALKER: '#9FB3C8', LURKER: '#6E7B88', ROOKIE: '#B5651D' };
+    const step = (n, title, text) => h('li', { class: 'step' }, h('span', { class: 'n' }, n), h('b', {}, title), h('span', {}, text));
+    $('#steps').append(
+      step(1, 'Join & verify', 'Join the Discord and verify with RoVer in #verification. You join the league automatically.'),
+      step(2, 'Join Queue', 'Go to #ranked and press Join Queue. The bot finds an opponent close to your Elo.'),
+      step(3, 'Ready & play', `A private thread opens. Both press Ready within ${G.ready} min. A coin flip picks who hosts the private server.`),
+      step(4, 'Choose the winner', 'Play 1 duel on Arena, knife only. Then choose the winner: 🏆 I won or 💀 I lost. Your Elo updates by itself.'));
+    ranks.forEach(([name, min], i) => {
+      const upper = i > 0 ? ranks[i - 1][1] - 1 : null;
+      const span = upper === null ? `${min}+ Elo` : `${min}–${upper} Elo`;
+      const isStart = upper !== null && G.start >= min && G.start <= upper;
+      $('#rank-list').append(reveal(h('div', { class: 'rank', style: `--rc:${colors[name] || '#0B0B0B'}` },
+        h('img', { src: `assets/ranks/${name.toLowerCase()}.png`, alt: '', width: 72, height: 72, loading: 'lazy' }),
+        h('span', { class: 'rn' }, name), h('span', { class: 're' }, span),
+        isStart ? h('span', { class: 'start' }, 'EVERYONE STARTS HERE') : null)));
+    });
+    const box = (big, title, text, hl) => reveal(h('div', { class: `mini${hl ? ' hl' : ''}` },
+      h('span', { class: 'big' }, big), h('b', {}, title), h('p', {}, text)));
+    $('#elo').append(...[
+      box(G.start, 'Starting Elo', 'Everyone starts here. Win to climb, lose and you drop.', true),
+      box(`+${G.eq}`, 'Win vs equal opponent', `+${G.up} vs someone 100 Elo higher, +${G.down} vs someone 100 Elo lower.`),
+      G.loss < 100 ? box(`~${G.loss}%`, 'Losses cost less', 'A loss takes away less Elo than a win gives.') : null,
+      G.streak > 0 ? box(`+${G.streak}`, 'Win streak bonus', `3+ wins in a row give +${G.streak} extra per win (max +${G.streak_max}).`) : null,
+      box(G.newbie, 'First matches count more', `Your first ${G.newbie} matches give more Elo, so you reach your real rank fast.`),
+      box(data.min_games || 2, 'On the leaderboard', 'Play this many ranked matches to appear on the leaderboard.')].filter(Boolean));
+    $('#ways').append(
+      box('🔍', 'Join Queue', 'The bot finds an opponent near your Elo, from your region when it can.'),
+      box('⚔️', 'Challenge a player', `Press ⚔️ Challenge and pick someone (max ${G.diff} Elo apart). They get a private request and have ${G.chal_min} min to accept. ${G.chal_daily} per day.`),
+      box('🔔', 'Ranked Ping', 'Press 🔔 Ranked Ping in #ranked to get pinged when someone is waiting for a match.'));
+    [`Knife damage only, on Arena. Gun damage or a wrong map = loss.`,
+      `Agree on the loadout with your opponent before the duel.`,
+      `Max ${G.pair} ranked matches a day against the same player.`,
+      `No Ready in time = −${G.dodge} Elo.`,
+      `Lying about a result, toxicity or guns = warning. ${G.warn} warnings = no ranked until the season ends.`,
+      `Cheats, macros and alt accounts = ranked ban. 1 Discord = 1 Roblox account.`]
+      .forEach((t) => $('#rules').append(h('li', {}, t)));
   }
 
   /* ---------- winter event (1 Dec – 31 Jan): snow + banner, switched on by data.event ---------- */
@@ -523,6 +566,7 @@
         if (page === 'leaderboard') leaderboard(data);
         if (page === 'clans') clans(data);
         if (page === 'event') eventPage(data);
+        if (page === 'how') howPage(data);
       } catch (e) { console.error(e); }
     }, () => {
       chrome(null);
