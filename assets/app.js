@@ -154,11 +154,21 @@
     window.addEventListener('resize', repaint);
   }
   // one continuous gradient across the whole title, even though every letter is its own element
+  function leftInside(el, root) {   // x of el inside root; offsets ignore transforms, so jumping letters don't matter
+    let x = 0;
+    for (let e = el; e && e !== root; e = e.offsetParent) {
+      x += e.offsetLeft;
+      if (e.offsetParent === root.offsetParent && e !== root) { x -= root.offsetLeft; break; }
+    }
+    return x;
+  }
   function paintTitle(title) {
-    const box = title.getBoundingClientRect();
+    const w = title.offsetWidth;
+    if (!w) return;
     title.querySelectorAll('.ltr').forEach((l) => {
-      const x = l.offsetLeft - title.offsetLeft;   // works while the letter is jumping (offsets ignore transforms)
-      l.style.backgroundSize = `${Math.max(box.width, 1)}px 100%`;
+      const x = leftInside(l, title);
+      if (!Number.isFinite(x) || x < -5 || x > w + 5) return;   // something odd: keep the safe default gradient
+      l.style.backgroundSize = `${w}px 100%`;
       l.style.backgroundPosition = `${-x}px 0`;
     });
   }
