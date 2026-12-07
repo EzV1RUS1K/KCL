@@ -146,6 +146,20 @@
         });
         title.append(w);
       });
+      title.classList.add('split');
+      paintTitle(title);
+    });
+    const repaint = () => document.querySelectorAll('.h1.split').forEach(paintTitle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(repaint);
+    window.addEventListener('resize', repaint);
+  }
+  // one continuous gradient across the whole title, even though every letter is its own element
+  function paintTitle(title) {
+    const box = title.getBoundingClientRect();
+    title.querySelectorAll('.ltr').forEach((l) => {
+      const x = l.offsetLeft - title.offsetLeft;   // works while the letter is jumping (offsets ignore transforms)
+      l.style.backgroundSize = `${Math.max(box.width, 1)}px 100%`;
+      l.style.backgroundPosition = `${-x}px 0`;
     });
   }
 

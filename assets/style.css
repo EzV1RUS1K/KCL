@@ -230,5 +230,7 @@ main { display: flex; flex-direction: column; gap: 40px; padding-bottom: 72px; }
 .pop { background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
   filter: drop-shadow(.035em 0 0 var(--ink)) drop-shadow(-.035em 0 0 var(--ink)) drop-shadow(0 .035em 0 var(--ink))
           drop-shadow(0 -.035em 0 var(--ink)) drop-shadow(.06em .07em 0 var(--ink)); }
-.h1 .ltr { background: inherit; -webkit-background-clip: text; background-clip: text; }
+/* big titles are split into jumping letters: each letter paints its own slice of the gradient (set in app.js) */
+.h1.split { background: none; }
+.h1.split .ltr { background: var(--brand) no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .tag { background: var(--brand); color: #fff; text-shadow: 0 1px 0 rgba(11, 11, 11, .45); }
