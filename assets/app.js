@@ -271,9 +271,12 @@
       emblem(c, 60),
       h('div', { style: 'display:flex;flex-direction:column;gap:6px;min-width:0' },
         h('span', { style: 'font-weight:900;font-size:20px' }, c.tag),
-        h('div', { class: 'facts' }, h('span', { class: 'fact' }, `avg Elo ${fmt(c.avg)}`),
-          h('span', { class: 'fact' }, `wars ${c.w}W / ${c.l}L`), h('span', { class: 'fact' }, `${c.members} members`))),
-      h('div', { class: 'score' }, counter(c.score), h('span', {}, 'SCORE'))))));
+        h('div', { class: 'facts' }, h('span', { class: 'fact' }, `Clan Elo ${fmt(c.elo ?? 1000)}`),
+          h('span', { class: 'fact' }, `wars ${c.w}W / ${c.l}L`),
+          (c.ew || c.el) ? h('span', { class: 'fact' }, `external ${c.ew || 0}W / ${c.el || 0}L`) : '',
+          h('span', { class: 'fact' }, `${c.members} members`),
+          (c.titles || []).length ? h('span', { class: 'fact' }, `👑 Clan of the Season ${c.titles.map((n) => 'S' + n).join(', ')}`) : '')),
+      h('div', { class: 'score' }, counter(c.score), h('span', {}, 'POINTS'))))));
 
     const colors = Object.fromEntries(list.map((c) => [c.tag, c]));
     const wars = $('#wars');
@@ -284,16 +287,16 @@
       wars.append(reveal(h('div', { class: 'mini' },
         h('div', { class: 'mini-top' }, h('span', {}, `CLAN WAR #${w.id}`), h('span', {}, w.t ? ago(w.t) : '')),
         h('div', { class: 'vs' }, side(w.a), h('span', { class: 'num', style: 'font-size:18px' }, 'VS'), side(w.b)),
-        h('span', { class: 'winner' }, `${w.winner} won · +25 score`))));
+        h('span', { class: 'winner' }, `${w.winner} won · +30 points`))));
     });
 
     const cards = $('#clan-cards');
     list.forEach((c) => cards.append(reveal(h('div', { class: 'mini' },
       h('div', { style: 'display:flex;align-items:center;gap:12px' }, emblem(c, 52),
         h('div', { style: 'display:flex;flex-direction:column' }, h('span', { style: 'font-weight:900;font-size:19px' }, c.tag),
-          h('span', { style: 'font-size:13px;color:#33404D' }, `#${c.place} · score ${fmt(c.score)}`))),
+          h('span', { style: 'font-size:13px;color:#33404D' }, `#${c.place} · ${fmt(c.score)} points`))),
       h('div', { class: 'boxes' },
-        ...[['MEMBERS', c.members], ['ROSTER', `${c.roster}/10`], ['AVG ELO', fmt(c.avg)], ['WARS', `${c.w}–${c.l}`]].map(([k, v]) =>
+        ...[['MEMBERS', c.members], ['CLAN ELO', fmt(c.elo ?? 1000)], ['WARS', `${c.w}–${c.l}`], ['EXTERNAL', `${c.ew || 0}–${c.el || 0}`]].map(([k, v]) =>
           h('div', { class: 'box' }, h('div', { class: 'k' }, k), h('div', { class: 'num' }, v)))),
       /^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/.test(c.link || '')
         ? h('a', { class: 'clan-link', href: c.link, target: '_blank', rel: 'noopener' }, '🔗 Join clan server') : ''))));
