@@ -271,7 +271,7 @@
       emblem(c, 60),
       h('div', { style: 'display:flex;flex-direction:column;gap:6px;min-width:0' },
         h('span', { style: 'font-weight:900;font-size:20px' }, c.tag),
-        h('div', { class: 'facts' }, h('span', { class: 'fact' }, `Clan Elo ${fmt(c.elo ?? 1000)}`),
+        h('div', { class: 'facts' }, h('span', { class: 'fact' }, `Clan Elo ${fmt(c.elo ?? 0)}`),
           h('span', { class: 'fact' }, `wars ${c.w}W / ${c.l}L`),
           (c.ew || c.el) ? h('span', { class: 'fact' }, `external ${c.ew || 0}W / ${c.el || 0}L`) : '',
           h('span', { class: 'fact' }, `${c.members} members`),
@@ -296,7 +296,7 @@
         h('div', { style: 'display:flex;flex-direction:column' }, h('span', { style: 'font-weight:900;font-size:19px' }, c.tag),
           h('span', { style: 'font-size:13px;color:#33404D' }, `#${c.place} · ${fmt(c.score)} points`))),
       h('div', { class: 'boxes' },
-        ...[['MEMBERS', c.members], ['CLAN ELO', fmt(c.elo ?? 1000)], ['WARS', `${c.w}–${c.l}`], ['EXTERNAL', `${c.ew || 0}–${c.el || 0}`]].map(([k, v]) =>
+        ...[['MEMBERS', c.members], ['CLAN ELO', fmt(c.elo ?? 0)], ['WARS', `${c.w}–${c.l}`], ['EXTERNAL', `${c.ew || 0}–${c.el || 0}`]].map(([k, v]) =>
           h('div', { class: 'box' }, h('div', { class: 'k' }, k), h('div', { class: 'num' }, v)))),
       /^https:\/\/discord\.gg\/[A-Za-z0-9-]+$/.test(c.link || '')
         ? h('a', { class: 'clan-link', href: c.link, target: '_blank', rel: 'noopener' }, '🔗 Join clan server') : ''))));
